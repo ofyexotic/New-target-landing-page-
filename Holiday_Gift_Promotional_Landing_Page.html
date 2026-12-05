@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Up to $750 Exclusive Holiday Gift</title>
+  <style>
+    /* ==========================================================================
+       CSS Reset & Base Typography
+       Zero external font dependencies — crisp system sans-serif stack matching iOS/modern web
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-bar: #191919;
+      --bg-card: #F5F5F5;
+      --border-divider: #E8E8E8;
+      --text-primary: #1A1A1A;
+      --text-secondary: #666666;
+      --text-muted: #777777;
+      --text-rating: #444444;
+      --brand-red: #CC0000;
+      --trustpilot-green: #00B67A;
+      --btn-bg: #191919;
+      --btn-hover: #2C2C2C;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       1. Sticky Top Announcement Bar
+       ========================================================================== */
+    .announcement-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background-color: var(--bg-bar);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+    }
+
+    .announcement-inner {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .lightning-icon {
+      display: inline-block;
+      margin-right: 3px;
+      font-size: 13px;
+      vertical-align: baseline;
+    }
+
+    .claim-bar-link {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+
+    .claim-bar-link:hover,
+    .claim-bar-link:active {
+      opacity: 0.8;
+    }
+
+    /* ==========================================================================
+       Main Mobile-First Container (max-width 440px)
+       ========================================================================== */
+    .page-container {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       2. Hero Section
+       ========================================================================== */
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .bullseye-emblem {
+      width: 104px;
+      height: 104px;
+      margin-bottom: 26px;
+      display: block;
+    }
+
+    .eyebrow-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-headline {
+      font-size: 29px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    @media (max-width: 350px) {
+      .hero-headline {
+        font-size: 25px;
+      }
+    }
+
+    /* ==========================================================================
+       3. How To Claim Steps Card
+       ========================================================================== */
+    .steps-section {
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .steps-card {
+      background-color: var(--bg-card);
+      border-radius: 16px;
+      padding: 6px 20px;
+      list-style: none;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .step-item:not(:last-child) {
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .step-badge {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--text-primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .step-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       4. Primary CTA Button
+       ========================================================================== */
+    .cta-wrapper {
+      margin-bottom: 30px;
+    }
+
+    .cta-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background-color: var(--btn-bg);
+      color: #FFFFFF;
+      text-decoration: none;
+      border: none;
+      border-radius: 9999px;
+      padding: 20px 24px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .cta-button:hover {
+      background-color: var(--btn-hover);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .cta-button:active {
+      transform: scale(0.985);
+    }
+
+    /* ==========================================================================
+       5. FAQ / Qualification Section
+       ========================================================================== */
+    .faq-section {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 0 6px;
+    }
+
+    .faq-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .faq-body {
+      max-width: 340px;
+      margin: 0 auto;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    /* ==========================================================================
+       6. Social Proof / Trustpilot-Style Rating Footer
+       ========================================================================== */
+    .social-proof-footer {
+      text-align: center;
+      padding-top: 2px;
+    }
+
+    .rating-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-rating);
+      margin-bottom: 8px;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .stars-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star-icon {
+      width: 20px;
+      height: 20px;
+      display: block;
+      fill: var(--trustpilot-green);
+    }
+
+    .rating-score {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .rating-subtext {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .rating-subtext strong {
+      font-weight: 700;
+      color: #444444;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Sticky Top Announcement Bar -->
+  <header class="announcement-bar" role="banner">
+    <div class="announcement-inner">
+      <span class="lightning-icon" aria-hidden="true">⚡</span>Limited Amount Available — <span id="claimed-count">7,893</span> Claimed &middot; <a href="https://giftclick.org/?offer_id=250&aff_id=186094&source=Tg" id="top-claim-link" class="claim-bar-link">Claim Yours &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-container">
+
+    <!-- 2. Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <!-- Circular Bullseye / Target Emblem SVG -->
+      <svg class="bullseye-emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Promotional Target Emblem">
+        <circle cx="60" cy="60" r="58" fill="#CC0000" />
+        <circle cx="60" cy="60" r="38" fill="#FFFFFF" />
+        <circle cx="60" cy="60" r="19" fill="#CC0000" />
+      </svg>
+
+      <p class="eyebrow-label">UP TO</p>
+      <h1 id="hero-title" class="hero-headline">
+        $750 EXCLUSIVE<br />HOLIDAY GIFT
+      </h1>
+    </section>
+
+    <!-- 3. How To Claim Steps Card -->
+    <section class="steps-section" aria-labelledby="how-to-claim-label">
+      <h2 id="how-to-claim-label" class="section-eyebrow">HOW TO CLAIM</h2>
+
+      <ol class="steps-card">
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <span class="step-text">Click the Button Below</span>
+        </li>
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <span class="step-text">Enter Your Basic Info</span>
+        </li>
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <span class="step-text">Complete Required Offers</span>
+        </li>
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">4</span>
+          <span class="step-text">Claim up to $750 Holiday Gift Card</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. Primary CTA Button -->
+    <div class="cta-wrapper" id="cta-section">
+      <a href="https://giftclick.org/?offer_id=250&aff_id=186094&source=Tg" id="primary-cta-btn" class="cta-button" role="button">
+        CLAIM YOUR GIFT
+      </a>
+    </div>
+
+    <!-- 5. FAQ / Qualification Section -->
+    <section class="faq-section" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="faq-heading">How do I qualify and claim my gift?</h2>
+      <p class="faq-body">
+        To qualify for your holiday gift card, you'll need to complete 3&ndash;5 required deals to unlock the full $750 discount. Be sure to finish each deal from start to completion. Once all required deals are successfully completed, you'll be eligible to claim your gift.
+      </p>
+    </section>
+
+    <!-- 6. Social Proof / Trustpilot-Style Rating Footer -->
+    <footer class="social-proof-footer" aria-label="Customer Reviews Rating">
+      <p class="rating-label">Excellent</p>
+
+      <div class="rating-row">
+        <div class="stars-group" aria-label="5 out of 5 stars">
+          <!-- 5 Crisp Emerald-Green 5-Point Star SVGs -->
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.75l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.52l-6.18 3.25 1.18-6.88-5-4.87 6.91-1.01L12 1.75z" />
+          </svg>
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.75l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.52l-6.18 3.25 1.18-6.88-5-4.87 6.91-1.01L12 1.75z" />
+          </svg>
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.75l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.52l-6.18 3.25 1.18-6.88-5-4.87 6.91-1.01L12 1.75z" />
+          </svg>
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.75l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.52l-6.18 3.25 1.18-6.88-5-4.87 6.91-1.01L12 1.75z" />
+          </svg>
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.75l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.52l-6.18 3.25 1.18-6.88-5-4.87 6.91-1.01L12 1.75z" />
+          </svg>
+        </div>
+        <span class="rating-score">4.8 / 5</span>
+      </div>
+
+      <p class="rating-subtext">
+        Based on <strong>12,000+ reviews</strong> on Trustpilot
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // ==========================================================================
+    // CONFIGURATION: Affiliate destination URL
+    // ==========================================================================
+    const OFFER_URL = "https://giftclick.org/?offer_id=250&aff_id=186094&source=Tg";
+
+    (function () {
+      const topClaimLink = document.getElementById("top-claim-link");
+      const primaryCtaBtn = document.getElementById("primary-cta-btn");
+
+      /**
+       * Builds the final destination URL, appending any incoming query parameters
+       * (e.g., UTM tags or subids) without overwriting existing offer parameters.
+       */
+      function buildDestinationUrl() {
+        try {
+          const target = new URL(OFFER_URL, window.location.href);
+          const currentParams = window.location.search;
+          if (currentParams) {
+            const incoming = new URLSearchParams(currentParams);
+            incoming.forEach(function (val, key) {
+              if (!target.searchParams.has(key)) {
+                target.searchParams.set(key, val);
+              }
+            });
+          }
+          return target.toString();
+        } catch (err) {
+          return OFFER_URL;
+        }
+      }
+
+      const finalHref = buildDestinationUrl();
+
+      // Update href attributes immediately so right-click / long-press previews match
+      if (primaryCtaBtn) {
+        primaryCtaBtn.setAttribute("href", finalHref);
+      }
+      if (topClaimLink) {
+        topClaimLink.setAttribute("href", finalHref);
+      }
+
+      function handleRedirect(e) {
+        e.preventDefault();
+        window.location.href = buildDestinationUrl();
+      }
+
+      if (primaryCtaBtn) {
+        primaryCtaBtn.addEventListener("click", handleRedirect);
+      }
+      if (topClaimLink) {
+        topClaimLink.addEventListener("click", handleRedirect);
+      }
+    })();
+  </script>
+</body>
+</html>
